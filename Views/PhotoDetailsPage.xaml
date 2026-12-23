@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BYV6V1_mobilprog_beadando_MP.Views.PhotoDetailsPage"
+             Title="Kép megtekintése"
+             BackgroundColor="#F5EFE6">
+
+    <Grid RowDefinitions="*, Auto" Padding="20">
+        <Image Grid.Row="0" Source="{Binding Photo.ImagePath}" Aspect="AspectFit" />
+        <Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,20,0,10">
+            <Button Grid.Column="0" Text="🔗 Megosztás" Command="{Binding SharePhotoCommand}" 
+                    BackgroundColor="#4A3B32" TextColor="White" CornerRadius="8" FontAttributes="Bold"/>
+
+            <Button Grid.Column="1" Text="🗑️ Törlés" Command="{Binding DeletePhotoCommand}" 
+                    BackgroundColor="#802020" TextColor="White" CornerRadius="8" FontAttributes="Bold"/>
+        </Grid>
+    </Grid>
+</ContentPage>

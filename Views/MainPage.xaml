@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BYV6V1_mobilprog_beadando_MP.Models"
+             x:Class="BYV6V1_mobilprog_beadando_MP.Views.MainPage"
+             Title="Kisállataim"
+             BackgroundColor="#F5EFE6">
+    <Shell.TitleView>
+        <Grid>
+            <Label Text="Kisállataim" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   TextColor="#F5EFE6" 
+                   FontSize="22" 
+                   FontAttributes="Bold" />
+        </Grid>
+    </Shell.TitleView>
+    <Grid RowDefinitions="*, Auto" Padding="15">
+        <CollectionView ItemsSource="{Binding Pets}" SelectedItem="{Binding SelectedPet}" SelectionMode="Single">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="15" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Pet">
+                    <Border Margin="0,5,0,5" Padding="10" Stroke="#4A3B32" StrokeThickness="2" BackgroundColor="#FFFFFF">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ShowPetDetailsCommand}" CommandParameter="{Binding .}"/>
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto, *">
+                            <Image Grid.Column="0" Source="{Binding ProfileImagePath}" WidthRequest="80" HeightRequest="80" Aspect="AspectFill" BackgroundColor="LightGray"/>
+                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="24" FontAttributes="Bold" VerticalOptions="Center" Margin="20,0,0,0" TextColor="#4A3B32"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="+ Új kisállat hozzáadása" Command="{Binding NewPetCommand}" 
+                BackgroundColor="#4A3B32" TextColor="#F5EFE6" FontAttributes="Bold" FontSize="18" 
+                Margin="0,15,0,0" HeightRequest="55" CornerRadius="10"/>
+
+    </Grid>
+</ContentPage>

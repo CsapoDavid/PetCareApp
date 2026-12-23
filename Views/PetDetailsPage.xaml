@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BYV6V1_mobilprog_beadando_MP.Models"
+             x:Class="BYV6V1_mobilprog_beadando_MP.Views.PetDetailsPage"
+             Title="Kisállat Részletei"
+             BackgroundColor="#F5EFE6">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Image Source="{Binding Pet.ProfileImagePath}" HeightRequest="200" WidthRequest="200" Aspect="AspectFill" BackgroundColor="#E8DFD5">
+            <Image.Clip>
+                <EllipseGeometry Center="100,100" RadiusX="100" RadiusY="100" />
+            </Image.Clip>
+        </Image>
+
+        <Label Text="{Binding Pet.Name, StringFormat='Név: {0}'}" FontSize="24" FontAttributes="Bold" TextColor="#4A3B32" HorizontalOptions="Center"/>
+        <Label Text="{Binding Pet.Species, StringFormat='Faj: {0}'}" FontSize="18" TextColor="#4A3B32" HorizontalOptions="Center"/>
+        <Label Text="{Binding Pet.BirthDate, StringFormat='Születésnap: {0:d}'}" FontSize="16" TextColor="#4A3B32" HorizontalOptions="Center"/>
+        <Label Text="{Binding Pet.AgeDisplay, StringFormat='Kor: {0}'}" FontSize="16" TextColor="#4A3B32" HorizontalOptions="Center"/>
+
+        <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,15,0,0">
+            <Button Grid.Column="0" Text="📷 Kamera" Command="{Binding TakePhotoCommand}" BackgroundColor="#6B5B4E" TextColor="White" FontAttributes="Bold" CornerRadius="8"/>
+            <Button Grid.Column="1" Text="🖼️ Galéria" Command="{Binding PickPhotoCommand}" BackgroundColor="#6B5B4E" TextColor="White" FontAttributes="Bold" CornerRadius="8"/>
+        </Grid>
+        <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,15,0,0">
+            <Button Grid.Column="0" Text="✏️ Szerkesztés" Command="{Binding EditPetCommand}" BackgroundColor="#4A3B32" TextColor="#F5EFE6" FontAttributes="Bold" CornerRadius="8"/>
+            <Button Grid.Column="1" Text="🗑️ Törlés" Command="{Binding DeletePetCommand}" BackgroundColor="#802020" TextColor="#F5EFE6" FontAttributes="Bold" CornerRadius="8"/>
+        </Grid>
+        <Button Text="🔗 Adatok megosztása" Command="{Binding SharePetInfoCommand}" BackgroundColor="#8B7B6E" TextColor="White" FontAttributes="Bold" CornerRadius="8"/>
+        
+    </VerticalStackLayout>
+</ContentPage>

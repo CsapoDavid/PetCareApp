@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:BYV6V1_mobilprog_beadando_MP.Models"
+             x:Class="BYV6V1_mobilprog_beadando_MP.Views.GalleryPage"
+             Title="Galléria"
+             BackgroundColor="#F5EFE6">
+    <Shell.TitleView>
+        <Grid>
+            <Label Text="Galléria" 
+                   HorizontalOptions="Center" 
+                   VerticalOptions="Center" 
+                   TextColor="#F5EFE6" 
+                   FontSize="22" 
+                   FontAttributes="Bold" />
+        </Grid>
+    </Shell.TitleView>
+    <Grid RowDefinitions="Auto, *" Padding="10">
+        <Grid Grid.Row="0" ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,0,0,10">
+            <Button Grid.Column="0" Text="📷 Kamera" Clicked="OnCameraClicked" BackgroundColor="#4A3B32" TextColor="White" CornerRadius="8" FontAttributes="Bold"/>
+            <Button Grid.Column="1" Text="🖼️ Galléria" Clicked="OnGalleryClicked" BackgroundColor="#4A3B32" TextColor="White" CornerRadius="8" FontAttributes="Bold"/>
+        </Grid>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Photos}" 
+                        SelectionMode="Single" 
+                        SelectionChanged="OnPhotoSelected">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="3" HorizontalItemSpacing="5" VerticalItemSpacing="5" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:PhotoRecord">
+                    <Grid>
+                        <Image Source="{Binding ImagePath}" Aspect="AspectFill" HeightRequest="120" BackgroundColor="#E8DFD5"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

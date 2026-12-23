@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="BYV6V1_mobilprog_beadando_MP.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:BYV6V1_mobilprog_beadando_MP.Views"
+    Shell.FlyoutBehavior="Disabled"
+    
+    Shell.BackgroundColor="#4A3B32" 
+    Shell.TitleColor="#F5EFE6"
+    Shell.TabBarBackgroundColor="#4A3B32"
+    Shell.TabBarTitleColor="#F5EFE6"
+    Shell.TabBarUnselectedColor="#8B7B6E">
+
+    <TabBar>
+        <Tab Title="Main page">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage" />
+        </Tab>
+        <Tab Title="Naptár">
+            <ShellContent ContentTemplate="{DataTemplate local:CalendarPage}" Route="CalendarPage" />
+        </Tab>
+        <Tab Title="Galléria">
+            <ShellContent ContentTemplate="{DataTemplate local:GalleryPage}" Route="GalleryPage" />
+        </Tab>
+    </TabBar>
+
+</Shell>

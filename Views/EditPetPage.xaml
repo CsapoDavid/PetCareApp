@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BYV6V1_mobilprog_beadando_MP.Views.EditPetPage"
+             Title="Űrlap"
+             BackgroundColor="#F5EFE6">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#4A3B32"/>
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="#4A3B32"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout Spacing="10" Padding="20">
+        <Label Text="Név"/>
+        <Entry Text="{Binding Draft.Name}" PlaceholderColor="Gray"/>
+
+        <Label Text="Faj"/>
+        <Entry Text="{Binding Draft.Species}" PlaceholderColor="Gray"/>
+
+        <Label Text="Születési idő"/>
+        <DatePicker Date="{Binding Draft.BirthDate}" TextColor="#4A3B32" BackgroundColor="White"/>
+
+        <Image Source="{Binding ImagePath}" HeightRequest="150" WidthRequest="150" Aspect="AspectFill" Margin="0,10,0,10" HorizontalOptions="Center" />
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="15" Margin="0,0,0,20">
+            <Button Text="📷 Fotó készítése" Command="{Binding TakePhotoCommand}" />
+            <Button Text="🖼️ Kép kiválasztása" Command="{Binding PickPhotoCommand}" />
+        </HorizontalStackLayout>
+
+        <Grid ColumnDefinitions="*, *" ColumnSpacing="15" Margin="0,20,0,0">
+            <Button Grid.Column="0" Text="💾 Mentés" Command="{Binding SavePetCommand}" BackgroundColor="#4A3B32" TextColor="#F5EFE6" FontAttributes="Bold" CornerRadius="8"/>
+            <Button Grid.Column="1" Text="❌ Mégse" Command="{Binding CancelEditCommand}" BackgroundColor="#8B7B6E" TextColor="White" FontAttributes="Bold" CornerRadius="8"/>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
